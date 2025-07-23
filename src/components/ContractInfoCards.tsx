@@ -11,7 +11,7 @@ export function ContractInfoCards({ isOwner }: { isOwner: boolean }) {
   const { data: isPaused, isLoading: isPausedLoading } = usePausedQuery();
 
   return (
-    <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+    <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
       {isContractInfoQueryLoading ? (
         <>
           {Array.from({ length: 4 }).map((_, index) => (
@@ -20,8 +20,8 @@ export function ContractInfoCards({ isOwner }: { isOwner: boolean }) {
                 <Skeleton className="h-4 w-20" />
                 <Skeleton className="h-4 w-4" />
               </CardHeader>
-              <CardContent>
-                <Skeleton className="mb-2 h-8 w-24" />
+              <CardContent className="pt-0">
+                <Skeleton className="mb-2 h-6 w-24 sm:h-8" />
                 <Skeleton className="h-3 w-16" />
               </CardContent>
             </Card>
@@ -31,25 +31,27 @@ export function ContractInfoCards({ isOwner }: { isOwner: boolean }) {
         <>
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Token Info</CardTitle>
-              <Info className="text-muted-foreground h-4 w-4" />
+              <CardTitle className="text-xs font-medium lg:text-sm">Token Info</CardTitle>
+              <Info className="text-muted-foreground h-3 w-3 flex-shrink-0 lg:h-4 lg:w-4" />
             </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">{contractInfoQuery?.[0] ?? "--"}</div>
-              <p className="text-muted-foreground text-xs">{contractInfoQuery?.[1] ?? "--"}</p>
+            <CardContent className="pt-0">
+              <div className="truncate pb-1 text-sm font-bold sm:text-lg lg:text-xl xl:text-2xl">
+                {contractInfoQuery?.[0] ?? "--"}
+              </div>
+              <p className="text-muted-foreground truncate text-xs">{contractInfoQuery?.[1] ?? "--"}</p>
             </CardContent>
           </Card>
 
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Total Supply</CardTitle>
-              <TrendingUp className="text-muted-foreground h-4 w-4" />
+              <CardTitle className="text-xs font-medium lg:text-sm">Total Supply</CardTitle>
+              <TrendingUp className="text-muted-foreground h-3 w-3 flex-shrink-0 lg:h-4 lg:w-4" />
             </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">
+            <CardContent className="pt-0">
+              <div className="truncate pb-1 text-sm font-bold sm:text-lg lg:text-xl xl:text-2xl">
                 {formatTokenAmount(contractInfoQuery?.[3], contractInfoQuery?.[2]) ?? "--"}
               </div>
-              <p className="text-muted-foreground text-xs">
+              <p className="text-muted-foreground truncate text-xs">
                 Max: {formatTokenAmount(contractInfoQuery?.[4], contractInfoQuery?.[2]) ?? "--"}
               </p>
             </CardContent>
@@ -57,34 +59,36 @@ export function ContractInfoCards({ isOwner }: { isOwner: boolean }) {
 
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Your Balance</CardTitle>
-              <Coins className="text-muted-foreground h-4 w-4" />
+              <CardTitle className="text-xs font-medium lg:text-sm">Your Balance</CardTitle>
+              <Coins className="text-muted-foreground h-3 w-3 flex-shrink-0 lg:h-4 lg:w-4" />
             </CardHeader>
-            <CardContent>
+            <CardContent className="pt-0">
               {/* //TODO */}
-              <div className="text-2xl font-bold">
+              <div className="truncate pb-1 text-sm font-bold sm:text-lg lg:text-xl xl:text-2xl">
                 {formatTokenAmount(5000000000000000000000n, contractInfoQuery?.[2]) ?? "--"}
               </div>
-              <p className="text-muted-foreground text-xs">{contractInfoQuery?.[1] ?? "--"}</p>
+              <p className="text-muted-foreground truncate text-xs">{contractInfoQuery?.[1] ?? "--"}</p>
             </CardContent>
           </Card>
 
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Status</CardTitle>
+              <CardTitle className="text-xs font-medium lg:text-sm">Status</CardTitle>
               {isPaused ? (
-                <Pause className="h-4 w-4 text-red-500" />
+                <Pause className="h-3 w-3 flex-shrink-0 lg:h-4 lg:w-4" />
               ) : isPausedLoading ? (
-                <Skeleton className="h-4 w-4" />
+                <Skeleton className="h-3 w-3 lg:h-4 lg:w-4" />
               ) : (
-                <Play className="h-4 w-4 text-green-500" />
+                <Play className="h-3 w-3 flex-shrink-0 lg:h-4 lg:w-4" />
               )}
             </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">
-                {isPaused ? "Paused" : isPausedLoading ? <Skeleton className="h-4 w-4" /> : "Active"}
+            <CardContent className="pt-0">
+              <div className="py-1 text-sm font-bold sm:text-lg lg:text-xl xl:text-2xl">
+                {isPaused ? "Paused" : isPausedLoading ? <Skeleton className="h-4 w-16" /> : "Active"}
               </div>
-              <p className="text-muted-foreground text-xs">{isOwner ? "You are owner" : "Regular user"}</p>
+              <p className="text-muted-foreground truncate text-xs">
+                {isOwner ? "You are owner" : "Regular user"}
+              </p>
             </CardContent>
           </Card>
         </>

@@ -91,9 +91,11 @@ export function BurnTab() {
                 </Alert>
               )}
 
-              <Alert>
-                <Flame className="h-4 w-4" />
-                <AlertDescription>Warning: Burned tokens cannot be recovered.</AlertDescription>
+              <Alert className="bg-rose-800/10 py-8">
+                <Flame color="oklch(64.5% 0.246 16.439)" className="h-4 w-4" />
+                <AlertDescription className="text-rose-500">
+                  <span className="font-bold">Warning:</span> Burned tokens cannot be recovered.
+                </AlertDescription>
               </Alert>
 
               <div className="flex gap-2">

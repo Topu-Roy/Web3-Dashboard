@@ -1,11 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { client } from "@/thirdweb/client";
 import { Wallet } from "lucide-react";
-import { ConnectButton, useActiveAccount } from "thirdweb/react";
-import { createWallet, inAppWallet } from "thirdweb/wallets";
+import { useActiveAccount } from "thirdweb/react";
 import { useGetContractInfoQuery } from "@/hooks/thirdweb/readMethods";
+import { ConnectBTN } from "@/components/ConnectBtn";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ContractInfoCards } from "./ContractInfoCards";
@@ -15,17 +14,6 @@ import { BurnTab } from "./tabs/Burn";
 import { MintTab } from "./tabs/Mint";
 import { TransferTab } from "./tabs/Transfer";
 import { Skeleton } from "./ui/skeleton";
-
-const wallets = [
-  inAppWallet({
-    auth: {
-      options: ["email", "google", "apple", "facebook"],
-    },
-  }),
-  createWallet("io.metamask"),
-  createWallet("com.coinbase.wallet"),
-  createWallet("me.rainbow"),
-];
 
 export function Web3Dashboard() {
   const [isOwner, setIsOwner] = useState(false);
@@ -44,45 +32,21 @@ export function Web3Dashboard() {
     <>
       <div className="mx-auto w-full max-w-7xl space-y-6">
         {/* Header */}
+        <div className="flex items-center justify-between">
+          <div>
+            <h1 className="text-3xl font-bold">Dashboard</h1>
 
-        {isContractInfoQueryLoading ? (
-          <div className="flex flex-row items-center justify-between gap-4 py-4">
-            <div className="flex-1 space-y-2">
-              <Skeleton className="h-8 w-4/5" />
-              <Skeleton className="h-4 w-2/3" />
-            </div>
-            <div className="flex flex-1 items-center justify-end">
-              <Skeleton className="h-12 w-40" />
-            </div>
+            <p className="">Manage your crypto asset in one place</p>
           </div>
-        ) : (
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-3xl font-bold text-slate-900">{contractInfoQuery?.[0] ?? "Token"} Dashboard</h1>
-
-              <p className="text-slate-600">Manage your crypto asset in one dashboard</p>
-            </div>
-            <div className="flex items-center gap-4">
-              {account?.address ? <ConnectButton client={client} /> : null}
-            </div>
-          </div>
-        )}
+        </div>
 
         {!account?.address ? (
           <Card className="py-12 text-center">
             <CardContent>
-              <Wallet className="mx-auto mb-4 h-16 w-16 text-slate-400" />
+              <Wallet className="mx-auto mb-4 h-16 w-16" />
               <h3 className="mb-2 text-xl font-semibold">Connect Your Wallet</h3>
-              <p className="mb-6 text-slate-600">Connect your wallet to interact with the token contract</p>
-              <ConnectButton
-                client={client}
-                wallets={wallets}
-                connectModal={{
-                  size: "wide",
-                  title: "Connect to Your App",
-                  showThirdwebBranding: false,
-                }}
-              />
+              <p className="mb-6">Connect your wallet to interact with the token contract</p>
+              <ConnectBTN />
             </CardContent>
           </Card>
         ) : (
@@ -122,7 +86,7 @@ export function Web3Dashboard() {
               </div>
             ) : (
               <Tabs defaultValue="transfer" className="space-y-4">
-                <TabsList className="grid w-full grid-cols-5">
+                <TabsList className="flex w-full items-center justify-center gap-4">
                   <TabsTrigger className="cursor-pointer" value="transfer">
                     Transfer
                   </TabsTrigger>
@@ -144,19 +108,10 @@ export function Web3Dashboard() {
                   ) : null}
                 </TabsList>
 
-                {/* Transfer Tab */}
                 <TransferTab />
-
-                {/* Approve Tab */}
                 <ApproveTab />
-
-                {/* Burn Tab */}
                 <BurnTab />
-
-                {/* Mint Tab */}
                 {isOwner ? <MintTab /> : null}
-
-                {/* Admin Tab */}
                 {isOwner ? <AdminTab /> : null}
               </Tabs>
             )}
