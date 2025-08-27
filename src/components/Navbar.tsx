@@ -19,8 +19,8 @@ export default function Navbar() {
             <Skeleton className="h-8 w-24" />
           ) : (
             <div className="flex items-center justify-start gap-2">
-              <div className="bg-primary flex size-8 items-center justify-center rounded-full p-0.5">
-                <ChartCandlestick size={18} className="text-background" />
+              <div className="bg-secondary flex size-8 items-center justify-center rounded-full p-0.5">
+                <ChartCandlestick size={18} className="text-foreground" />
               </div>
               {contractInfoQuery?.[1] ?? "MyToken"}
             </div>
@@ -46,8 +46,8 @@ export default function Navbar() {
                     <Skeleton className="h-8 w-24" />
                   ) : (
                     <div className="flex items-center justify-start gap-2">
-                      <div className="bg-primary flex size-8 items-center justify-center rounded-full p-0.5">
-                        <ChartCandlestick size={18} className="text-green-400" />
+                      <div className="bg-secondary flex size-8 items-center justify-center rounded-full p-0.5">
+                        <ChartCandlestick size={18} className="text-primary" />
                       </div>
                       {contractInfoQuery?.[1] ?? "MyToken"}
                     </div>

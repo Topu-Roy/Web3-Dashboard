@@ -6,13 +6,8 @@ import { useActiveAccount } from "thirdweb/react";
 import { useGetContractInfoQuery } from "@/hooks/thirdweb/readMethods";
 import { ConnectBTN } from "@/components/ConnectBtn";
 import { Card, CardContent } from "@/components/ui/card";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ContractInfoCards } from "./ContractInfoCards";
-import { AdminTab } from "./tabs/Admin";
-import { ApproveTab } from "./tabs/Approve";
-import { BurnTab } from "./tabs/Burn";
-import { MintTab } from "./tabs/Mint";
-import { TransferTab } from "./tabs/Transfer";
+import { RenderTabs } from "./tabs/RenderTabs";
 import { Skeleton } from "./ui/skeleton";
 
 export function Web3Dashboard() {
@@ -85,35 +80,7 @@ export function Web3Dashboard() {
                 </Card>
               </div>
             ) : (
-              <Tabs defaultValue="transfer" className="space-y-4">
-                <TabsList className="flex w-full items-center justify-center gap-4">
-                  <TabsTrigger className="cursor-pointer" value="transfer">
-                    Transfer
-                  </TabsTrigger>
-                  <TabsTrigger className="cursor-pointer" value="approve">
-                    Approve
-                  </TabsTrigger>
-                  <TabsTrigger className="cursor-pointer" value="burn">
-                    Burn
-                  </TabsTrigger>
-                  {isOwner ? (
-                    <TabsTrigger className="cursor-pointer" value="mint">
-                      Mint
-                    </TabsTrigger>
-                  ) : null}
-                  {isOwner ? (
-                    <TabsTrigger className="cursor-pointer" value="admin">
-                      Admin
-                    </TabsTrigger>
-                  ) : null}
-                </TabsList>
-
-                <TransferTab />
-                <ApproveTab />
-                <BurnTab />
-                {isOwner ? <MintTab /> : null}
-                {isOwner ? <AdminTab /> : null}
-              </Tabs>
+              <RenderTabs isOwner={isOwner} />
             )}
           </>
         )}

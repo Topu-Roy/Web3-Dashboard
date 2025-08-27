@@ -2,7 +2,7 @@ import "@/styles/globals.css";
 import { ThemeProvider } from "@/theme/theme-provider";
 import { ThirdwebProvider } from "@/thirdweb/thirdwebProvider";
 import { type Metadata } from "next";
-import { Poppins } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import { Toaster } from "@/components/ui/sonner";
 
@@ -12,14 +12,14 @@ export const metadata: Metadata = {
   icons: [{ rel: "icon", url: "/favicon.ico" }],
 };
 
-const poppins = Poppins({
+const plusJakartaSans = Plus_Jakarta_Sans({
   weight: ["400", "500", "600", "700"],
-  variable: "--font-poppins",
+  variable: "--font-plus_jakarta_sans",
 });
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${poppins.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${plusJakartaSans.variable}`} suppressHydrationWarning>
       <body>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <ThirdwebProvider>
